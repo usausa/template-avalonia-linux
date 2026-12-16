@@ -15,7 +15,8 @@
         d:DesignWidth="1280" d:DesignHeight="800"
         CanResize="True"
         Title="Template.LinuxApp"
-        Icon="/Assets/avalonia-logo.ico">
+        Icon="/Assets/avalonia-logo.ico"
+        FontFeatures="+tnum">
 
     <Panel>
         <Grid RowDefinitions="Auto,*"

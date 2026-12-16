@@ -12,6 +12,8 @@ public sealed class AnimatedWave : Control
 
     private const int RowDivisions = 4;
 
+    private static readonly TimeSpan FrameInterval = TimeSpan.FromMilliseconds(30);
+
     public static readonly StyledProperty<IBrush?> StrokeProperty = AvaloniaProperty.Register<AnimatedWave, IBrush?>(nameof(Stroke), Brushes.DodgerBlue);
 
     public static readonly StyledProperty<IBrush?> SecondaryStrokeProperty = AvaloniaProperty.Register<AnimatedWave, IBrush?>(nameof(SecondaryStroke), Brushes.Orange);
@@ -26,7 +28,15 @@ public sealed class AnimatedWave : Control
 
     private TimeSpan? startTime;
 
+    private TimeSpan? lastFrame;
+
     private double elapsed;
+
+    private Pen? gridPen;
+
+    private Pen? strokePen;
+
+    private Pen? secondaryPen;
 
     public IBrush? Stroke
     {
@@ -68,6 +78,7 @@ public sealed class AnimatedWave : Control
         base.OnAttachedToVisualTree(e);
         topLevel = TopLevel.GetTopLevel(this);
         startTime = null;
+        lastFrame = null;
         topLevel?.RequestAnimationFrame(OnFrame);
     }
 
@@ -75,6 +86,23 @@ public sealed class AnimatedWave : Control
     {
         topLevel = null;
         base.OnDetachedFromVisualTree(e);
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == GridBrushProperty)
+        {
+            gridPen = null;
+        }
+        else if (change.Property == StrokeProperty)
+        {
+            strokePen = null;
+        }
+        else if (change.Property == SecondaryStrokeProperty)
+        {
+            secondaryPen = null;
+        }
     }
 
     public override void Render(DrawingContext context)
@@ -88,7 +116,7 @@ public sealed class AnimatedWave : Control
 
         if (GridBrush is { } gridBrush)
         {
-            var gridPen = new Pen(gridBrush);
+            gridPen ??= new Pen(gridBrush);
             for (var i = 0; i <= ColumnDivisions; i++)
             {
                 var x = Math.Round(width * i / ColumnDivisions);
@@ -103,8 +131,17 @@ public sealed class AnimatedWave : Control
         }
 
         var phase = 2 * Math.PI * Frequency * elapsed;
-        DrawWave(context, SecondaryStroke, width, height, Cycles * 2, -phase * 1.5, 0.35);
-        DrawWave(context, Stroke, width, height, Cycles, phase, 0.8);
+        if (SecondaryStroke is { } secondary)
+        {
+            secondaryPen ??= CreateWavePen(secondary);
+            DrawWave(context, secondaryPen, width, height, Cycles * 2, -phase * 1.5, 0.35);
+        }
+
+        if (Stroke is { } stroke)
+        {
+            strokePen ??= CreateWavePen(stroke);
+            DrawWave(context, strokePen, width, height, Cycles, phase, 0.8);
+        }
     }
 
     private void OnFrame(TimeSpan time)
@@ -115,18 +152,20 @@ public sealed class AnimatedWave : Control
         }
 
         startTime ??= time;
-        elapsed = (time - startTime.Value).TotalSeconds;
-        InvalidateVisual();
+        if ((lastFrame is not { } last) || ((time - last) >= FrameInterval))
+        {
+            lastFrame = time;
+            elapsed = (time - startTime.Value).TotalSeconds;
+            InvalidateVisual();
+        }
+
         topLevel.RequestAnimationFrame(OnFrame);
     }
 
-    private static void DrawWave(DrawingContext context, IBrush? brush, double width, double height, double cycles, double phase, double amplitude)
-    {
-        if (brush is null)
-        {
-            return;
-        }
+    private static Pen CreateWavePen(IBrush brush) => new(brush, 2, lineJoin: PenLineJoin.Round);
 
+    private static void DrawWave(DrawingContext context, Pen pen, double width, double height, double cycles, double phase, double amplitude)
+    {
         var middle = height / 2;
         var geometry = new StreamGeometry();
         using (var stream = geometry.Open())
@@ -148,6 +187,6 @@ public sealed class AnimatedWave : Control
             stream.EndFigure(false);
         }
 
-        context.DrawGeometry(null, new Pen(brush, 2, lineJoin: PenLineJoin.Round), geometry);
+        context.DrawGeometry(null, pen, geometry);
     }
 }

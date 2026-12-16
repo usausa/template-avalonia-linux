@@ -23,6 +23,8 @@ public sealed class ParticleField : Control
 
     private const double MaxFrameSeconds = 0.05;
 
+    private static readonly TimeSpan FrameInterval = TimeSpan.FromMilliseconds(30);
+
     public static readonly StyledProperty<int> CountProperty = AvaloniaProperty.Register<ParticleField, int>(nameof(Count), 120);
 
     public static readonly StyledProperty<double> LinkDistanceProperty = AvaloniaProperty.Register<ParticleField, double>(nameof(LinkDistance), 110);
@@ -149,10 +151,17 @@ public sealed class ParticleField : Control
             return;
         }
 
-        var seconds = lastTime is { } last ? Math.Min((time - last).TotalSeconds, MaxFrameSeconds) : 0;
-        lastTime = time;
-        Move(seconds);
-        InvalidateVisual();
+        if (lastTime is not { } last)
+        {
+            lastTime = time;
+        }
+        else if ((time - last) >= FrameInterval)
+        {
+            lastTime = time;
+            Move(Math.Min((time - last).TotalSeconds, MaxFrameSeconds));
+            InvalidateVisual();
+        }
+
         topLevel.RequestAnimationFrame(OnFrame);
     }
 

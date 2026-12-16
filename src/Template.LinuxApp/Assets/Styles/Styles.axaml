@@ -271,6 +271,21 @@
 
     <Style Selector="controls|SegmentGauge">
         <Setter Property="Foreground" Value="{DynamicResource PanelNoteBrush}" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Value"
+                                  Duration="0:0:0.4" Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|RingGauge">
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Value"
+                                  Duration="0:0:0.4" Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
     </Style>
 
 </Styles>
