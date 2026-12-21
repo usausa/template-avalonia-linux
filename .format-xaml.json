@@ -39,9 +39,6 @@
     "xmlns:disk",
     "xmlns:cups",
 
-    // Behaviors
-    "xmlns:i",
-
     // Smart
     "xmlns:s",
     "xmlns:navigation",
@@ -227,7 +224,7 @@
     // Toggle switch
     "OnContent, OffContent",
 
-    // Control-specific
+    // Drop shadow
     "OffsetX, OffsetY",
 
     // Slider
