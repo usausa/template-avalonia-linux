@@ -39,6 +39,9 @@
     "xmlns:disk",
     "xmlns:cups",
 
+    // Behaviors
+    "xmlns:i",
+
     // Smart
     "xmlns:s",
     "xmlns:navigation",
@@ -49,6 +52,8 @@
 
     // Application
     "xmlns:application",
+    "xmlns:app",
+    "xmlns:local",
     "xmlns:shell",
     "xmlns:diagnostics",
 
@@ -78,7 +83,8 @@
     "xmlns:models",
     "xmlns:entity",
 
-    // Modules
+    // Views and modules
+    "xmlns:views",
     "xmlns:modules",
     "xmlns:module",
 
