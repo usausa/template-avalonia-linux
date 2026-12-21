@@ -224,6 +224,15 @@
     // Control-specific
     "OffsetX, OffsetY",
 
+    // Slider
+    "IsSnapToTickEnabled, TickFrequency",
+
+    // Popup
+    "HorizontalOffset, VerticalOffset",
+
+    // Container query
+    "Container.Name, Container.Sizing",
+
     // Tooltip
     "ToolTip.Tip",
 
