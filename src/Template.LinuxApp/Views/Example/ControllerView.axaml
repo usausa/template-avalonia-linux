@@ -13,8 +13,7 @@
 
     <UserControl.Resources>
         <s:CompareToBrushConverter x:Key="ShiftColorConverter"
-                                   TrueValue="Turquoise"
-                                   FalseValue="#484D5F" />
+                                   TrueValue="Turquoise" FalseValue="#484D5F" />
     </UserControl.Resources>
 
     <UserControl.Styles>
