@@ -60,23 +60,23 @@
                                Title="TCP connections"
                                Fill="{StaticResource ChartPurple}"
                                Values="{Binding Connections.History}" />
-            <controls:StatTile Value="{Binding Cpu.Current, StringFormat='{}{0:0.0}%', TargetNullValue=—}"
-                               Minimum="0" Maximum="100"
+            <controls:StatTile Minimum="0" Maximum="100"
+                               Value="{Binding Cpu.Current, StringFormat='{}{0:0.0}%', TargetNullValue=—}"
                                Title="CPU used"
                                Fill="{StaticResource ChartBlue}"
                                Values="{Binding Cpu.History}" />
-            <controls:StatTile Value="{Binding Memory.Current, StringFormat='{}{0:0.0}%', TargetNullValue=—}"
-                               Minimum="0" Maximum="100"
+            <controls:StatTile Minimum="0" Maximum="100"
+                               Value="{Binding Memory.Current, StringFormat='{}{0:0.0}%', TargetNullValue=—}"
                                Title="Memory used"
                                Fill="{StaticResource ChartBlue}"
                                Values="{Binding Memory.History}" />
-            <controls:StatTile Value="{Binding Swap.Current, StringFormat='{}{0:0.0}%', TargetNullValue=—}"
-                               Minimum="0" Maximum="100"
+            <controls:StatTile Minimum="0" Maximum="100"
+                               Value="{Binding Swap.Current, StringFormat='{}{0:0.0}%', TargetNullValue=—}"
                                Title="Swap used"
                                Fill="{StaticResource ChartBlue}"
                                Values="{Binding Swap.History}" />
-            <controls:StatTile Value="{Binding Battery.Current, StringFormat='{}{0:0}%', TargetNullValue=—}"
-                               Minimum="0" Maximum="100"
+            <controls:StatTile Minimum="0" Maximum="100"
+                               Value="{Binding Battery.Current, StringFormat='{}{0:0}%', TargetNullValue=—}"
                                Title="Battery"
                                Fill="{StaticResource ChartGreen}"
                                Values="{Binding Battery.History}" />

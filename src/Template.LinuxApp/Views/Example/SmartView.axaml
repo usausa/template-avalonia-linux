@@ -271,8 +271,8 @@
                                                         Text="{Binding Life, StringFormat='{}{0:F0}%', TargetNullValue=—}"
                                                         Fill="{Binding LifeHealth, Converter={StaticResource HealthBrushConverter}}"
                                                         Label="Life" />
-                                    <controls:RingGauge Value="{Binding Temperature, TargetNullValue={x:Static sys:Double.NaN}}"
-                                                        Maximum="80"
+                                    <controls:RingGauge Maximum="80"
+                                                        Value="{Binding Temperature, TargetNullValue={x:Static sys:Double.NaN}}"
                                                         Text="{Binding Temperature, StringFormat='{}{0:F0} °C', TargetNullValue=—}"
                                                         Fill="{Binding TemperatureHealth, Converter={StaticResource HealthBrushConverter}}"
                                                         Label="Temperature" />
